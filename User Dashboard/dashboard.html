@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    aside{
+        background: rgb(49, 49, 177);
+        height: 100vh;
+        width: 15%;
+        position: fixed;
+    }
+    .logo{
+        width: 100%;
+        text-align: center;
+    }
+    .logo p{
+        font-size: 20px;
+        color: aqua;
+        font-weight: bolder;
+    }
+    aside .links{
+        padding-left: 20px;
+        width: 100%;
+        position: absolute;
+        
+    }
+    aside .links p{
+        border: 2px solid grey;
+        border-radius: 8px;
+        width: 95px;
+        color: wheat;
+        padding: 5px;
+        cursor: pointer;
+    }
+    aside .links p a{
+        text-decoration: none;
+        color: white;
+        margin-left: 2px;
+    }
+    aside .links p:hover {
+    background: rgb(33, 33, 140);
+    transition: 0.3s;
+    }
+    .logo {
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.container{
+    background-color: wheat;
+    height: 100vh;
+    width: 85%;
+    margin-left: 15%;
+    position: fixed;
+    
+    
+
+}
+.delete{
+    background-color: wheat;
+    height: 100vh;
+    width: 85%;
+    margin-left: 15%;
+    position: fixed;
+    display: none;
+     
+    
+}
+.deleteaccount{
+margin-top: 150px;
+width: 500px;
+text-align: center;
+height: 300px;
+margin-left: 350px;
+}
+.deactivate{
+    width: max-content;
+    text-align: center;
+    color: red;
+    font-weight: bold;
+    background: transparent;
+    outline: none;
+    border: 1px solid grey;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 0;
+}
+.cnfrm-msg{
+     text-align: center;
+     width: 400px;
+     margin-left: 380px;
+     margin-top: -200px;
+     border: 2px solid gray;
+     border-radius: 30px;
+     height: 150px;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     flex-direction: column;
+     background-color: white;
+     z-index: 1;
+     position: relative;
+     display: none;
+     transition: all 0.3s ease;
+}
+.cnfrm-btns button{
+    gap: 50px;
+    border: 1px solid black;
+    border-radius: 20%;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+nav{
+    background-color: whitesmoke;
+    position: absolute;
+    top: 0;
+    width: 97%;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    align-items: center;
+    height: 80px;
+    border-bottom: 2px solid grey;
+}
+#logo{
+    font-size: 45px;
+
+}
+.logout{
+    margin-right: 50px;
+    font-size: 20px;
+    padding: 5px;
+}
+.logout  a{
+    text-decoration: none;
+    color: black;
+}
+.cards {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 160px;
+}
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    width: 25%;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.user-list {
+    margin: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    border-bottom: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+
+</style>
+<body>
+    <aside>
+        <div class="logo">
+            <p>CodeXhadi</p>
+        </div>
+        <div class="links">
+            <p class="dashboard"> <i class="fa-solid fa-table-columns"></i><a >Dashboard</a></p>
+            <p class="settings"> <i class="fa-solid fa-users"></i><a >Settings</a></p>
+        </div>
+
+
+    </aside>
+    <div class="container">
+        <nav>
+            <p id="logo">Dashboard</p>
+            <p class="logout"> <i class="fa-solid fa-user"></i><a href="">Logout</a></p>
+            
+        </nav>
+        <section class="cards">
+  <div class="card">
+    <h3>Total Users</h3>
+    <p class="total">120</p>
+  </div>
+  <div class="card">
+    <h3>Active Users</h3>
+    <p class="active">87</p>
+  </div>
+  <div class="card">
+    <h3>New Signups</h3>
+    <p class="signups">12</p>
+  </div>
+</section>
+
+
+     <section class="user-list">
+  <h2>Users</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody id="userTable">
+      <!-- JS se data add hoga -->
+    </tbody>
+  </table>
+</section>
+
+    </div>
+
+    <div class="delete">
+        <nav>
+            <p id="logo">Dashboard</p>
+            <p class="logout"> <i class="fa-solid fa-user"></i><a href="">Logout</a></p>
+            
+        </nav>
+       <div class="deleteaccount">
+        <p class="inf">Deleting your account is permanent. When you delete your account, you won't be able to retrieve the content or information you've shared on <strong>CodeXhadi</strong>. Your main profile will also be deleted.</p>
+        <button class="deactivate">Deactivate</button>
+       </div>
+       <div class="cnfrm-msg">
+        <p>Are you sure you want to delete your Account</p>
+        <div class="cnfrm-btns">
+            <button class="no">No</button>
+            <button class="yes">Yes</button>
+        </div>
+       </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
